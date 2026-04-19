@@ -7,8 +7,8 @@
 <meta name="description" content="Artesanías: gestión para socias — inventario, clases y tours.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -53,8 +53,8 @@ input,select,textarea{width:100%;padding:9px 13px;border:1.5px solid var(--borde
 @media(max-width:768px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:none}#main{margin-left:0}#menu-toggle{display:block}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.page{padding:13px}.prod-grid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 
-<div id="login-screen"><div class="login-box"><img class="login-brand-img" src="assets/logo.png" alt="Artesanías" width="306" height="140"><div class="login-logo">Artesanías</div><h2>Bienvenido</h2><p>Artesanías — Socias · consignación, clases y tours</p><div class="form-group"><label>Usuario</label><input type="text" id="login-user" placeholder="admin / vendedor"></div><div class="form-group"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••"></div><div id="login-error" class="alert alert-danger hidden">Usuario o contraseña incorrectos.</div><button class="btn btn-primary btn-full mt-2" onclick="doLogin()">Ingresar</button><p class="text-muted mt-2" style="font-size:.72rem;text-align:center">Admin: admin/admin123 · Vendedor: vendedor/vend123</p></div></div>
-<div id="sidebar"><div class="sidebar-logo"><div class="brand-row"><img class="brand-logo-img" src="assets/logo.png" alt="" width="52" height="52"><div class="brand-text"><h1>Artesanías</h1><p id="gallery-name-sub">Socias · consignación</p></div></div></div><div class="sidebar-role" id="sidebar-role">Administrador</div><nav><div class="nav-section"><div class="nav-section-label">Principal</div><button class="nav-btn active" onclick="showPage('dashboard')" data-page="dashboard"><span class="icon">🏛</span>Dashboard</button><button class="nav-btn" onclick="showPage('caja')" data-page="caja"><span class="icon">💰</span>Caja</button><button class="nav-btn" onclick="showPage('consulta')" data-page="consulta"><span class="icon">🔍</span>Consulta</button></div><div class="nav-section admin-only"><div class="nav-section-label">Administración</div><button class="nav-btn" onclick="showPage('inventario')" data-page="inventario"><span class="icon">🖼</span>Inventario</button><button class="nav-btn" onclick="showPage('socios')" data-page="socios"><span class="icon">👥</span>Socias</button><button class="nav-btn" onclick="showPage('clases')" data-page="clases"><span class="icon">🎨</span>Clases y tours</button><button class="nav-btn" onclick="showPage('cuentas')" data-page="cuentas"><span class="icon">💳</span>Cuentas / Liquidar</button><button class="nav-btn" onclick="showPage('reportes')" data-page="reportes"><span class="icon">📊</span>Reportes</button><button class="nav-btn" onclick="showPage('historial')" data-page="historial"><span class="icon">📁</span>Historial Pagos</button><button class="nav-btn" onclick="showPage('config')" data-page="config"><span class="icon">⚙️</span>Configuración</button></div></nav><div class="sidebar-footer"><button class="btn-logout" onclick="doLogout()">🚪 Cerrar Sesión</button></div></div>
+<div id="login-screen"><div class="login-box"><img class="login-brand-img" src="logo.png" alt="Artesanías" width="306" height="140"><div class="login-logo">Artesanías</div><h2>Bienvenido</h2><p>Artesanías — Socias · consignación, clases y tours</p><div class="form-group"><label>Usuario</label><input type="text" id="login-user" placeholder="admin / vendedor"></div><div class="form-group"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••"></div><div id="login-error" class="alert alert-danger hidden">Usuario o contraseña incorrectos.</div><button class="btn btn-primary btn-full mt-2" onclick="doLogin()">Ingresar</button><p class="text-muted mt-2" style="font-size:.72rem;text-align:center">Admin: admin/admin123 · Vendedor: vendedor/vend123</p></div></div>
+<div id="sidebar"><div class="sidebar-logo"><div class="brand-row"><img class="brand-logo-img" src="logo.png" alt="" width="52" height="52"><div class="brand-text"><h1>Artesanías</h1><p id="gallery-name-sub">Socias · consignación</p></div></div></div><div class="sidebar-role" id="sidebar-role">Administrador</div><nav><div class="nav-section"><div class="nav-section-label">Principal</div><button class="nav-btn active" onclick="showPage('dashboard')" data-page="dashboard"><span class="icon">🏛</span>Dashboard</button><button class="nav-btn" onclick="showPage('caja')" data-page="caja"><span class="icon">💰</span>Caja</button><button class="nav-btn" onclick="showPage('consulta')" data-page="consulta"><span class="icon">🔍</span>Consulta</button></div><div class="nav-section admin-only"><div class="nav-section-label">Administración</div><button class="nav-btn" onclick="showPage('inventario')" data-page="inventario"><span class="icon">🖼</span>Inventario</button><button class="nav-btn" onclick="showPage('socios')" data-page="socios"><span class="icon">👥</span>Socias</button><button class="nav-btn" onclick="showPage('clases')" data-page="clases"><span class="icon">🎨</span>Clases y tours</button><button class="nav-btn" onclick="showPage('cuentas')" data-page="cuentas"><span class="icon">💳</span>Cuentas / Liquidar</button><button class="nav-btn" onclick="showPage('reportes')" data-page="reportes"><span class="icon">📊</span>Reportes</button><button class="nav-btn" onclick="showPage('historial')" data-page="historial"><span class="icon">📁</span>Historial Pagos</button><button class="nav-btn" onclick="showPage('config')" data-page="config"><span class="icon">⚙️</span>Configuración</button></div></nav><div class="sidebar-footer"><button class="btn-logout" onclick="doLogout()">🚪 Cerrar Sesión</button></div></div>
 <div id="main"><div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button id="menu-toggle" onclick="toggleSidebar()">☰</button><span class="topbar-title" id="topbar-title">Dashboard</span></div><div class="topbar-right"><button class="btn btn-secondary btn-sm" onclick="exportJSON()">⬇ Exportar JSON</button><label class="btn btn-secondary btn-sm" style="cursor:pointer">⬆ Importar JSON<input type="file" accept=".json" onchange="importJSON(event)" style="display:none"></label></div></div>
 <!-- DASHBOARD --><div class="page active" id="page-dashboard"><div class="page-header"><h2>Dashboard</h2><p>Resumen general</p></div><div id="alerts-container"></div><div class="grid-4 mb-3" id="kpi-container"></div><div class="grid-2"><div class="card"><div class="card-title">Últimas Ventas</div><div id="dash-ventas"></div></div><div class="card"><div class="card-title">⚠ Socias con pocas obras</div><div id="dash-alertas-socios"></div></div></div></div>
 <!-- CAJA --><div class="page" id="page-caja"><div class="page-header"><h2>Caja</h2><p>Flujo de efectivo</p></div><div class="grid-3 mb-3" id="caja-kpis"></div><div class="card"><div class="card-title">Acciones Rápidas</div><div class="flex gap-2" style="flex-wrap:wrap"><button class="btn btn-primary" onclick="openSaleModal()">🖼 Registrar Venta</button><button class="btn btn-secondary" onclick="openEgresoModal()">💸 Egreso</button><button class="btn btn-indigo" onclick="openClaseVentaModal()">🎨 Venta clase / tour</button></div></div><div class="card"><div class="card-title">Movimientos</div><div class="filter-bar"><div class="form-group"><label>Tipo</label><select id="caja-filtro-tipo" onchange="renderCaja()"><option value="">Todos</option><option value="venta">Ventas Obras</option><option value="venta_clase">Ventas clases / tours</option><option value="egreso">Egresos</option><option value="pago_socio">Pagos a socias</option></select></div><div class="form-group"><label>Desde</label><input type="date" id="caja-desde" onchange="renderCaja()"></div><div class="form-group"><label>Hasta</label><input type="date" id="caja-hasta" onchange="renderCaja()"></div></div><div id="caja-table"></div></div></div>
@@ -86,15 +86,92 @@ input,select,textarea{width:100%;padding:9px 13px;border:1.5px solid var(--borde
 <div class="modal-backdrop hidden" id="modal-recibo"><div class="modal"><div class="modal-header"><h3>🧾 Comprobante</h3><button class="btn-close" onclick="closeModal('modal-recibo')">✕</button></div><div class="modal-body"><div class="print-area" id="recibo-content"></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-recibo')">Cerrar</button><button class="btn btn-primary" onclick="window.print()">🖨 Imprimir</button></div></div></div>
 
 <script>
-const DB_KEY='xocomel_v2';
-function defaultDB(){return{config:{nombre:'Artesanías',comision:10,alerta:3,adminPass:'admin123',vendPass:'vend123'},socios:[],productos:[],clases:[],movimientos:[],categorias:['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'],nextId:{socio:1,producto:1,clase:1,movimiento:1}}}
-let DB=(()=>{try{const s=localStorage.getItem(DB_KEY);const d=s?JSON.parse(s):defaultDB();if(!d.clases)d.clases=[];if(!d.nextId.clase)d.nextId.clase=1;if(!d.categorias)d.categorias=['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'];(d.clases||[]).forEach(c=>{if(!c.tipo)c.tipo='clase';});return d;}catch{return defaultDB();}})();
+const DB_KEY='xocomel_v2'; // clave legacy en localStorage (solo para migrar)
+const IDB_NAME='artesanias_app_db';
+const IDB_VERSION=1;
+const IDB_STORE='app_state';
+const IDB_STATE_KEY='main';
+const DEFAULT_CATEGORIAS=['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'];
+function defaultDB(){return{config:{nombre:'Artesanías',comision:10,alerta:3,adminPass:'admin123',vendPass:'vend123'},socios:[],productos:[],clases:[],movimientos:[],categorias:[...DEFAULT_CATEGORIAS],nextId:{socio:1,producto:1,clase:1,movimiento:1}}}
+function cloneData(v){return JSON.parse(JSON.stringify(v));}
+function normalizeDB(data){
+  const base=defaultDB();const d=(data&&typeof data==='object')?data:{};
+  d.config={...base.config,...(d.config||{})};
+  d.socios=Array.isArray(d.socios)?d.socios:[];
+  d.productos=Array.isArray(d.productos)?d.productos:[];
+  d.clases=Array.isArray(d.clases)?d.clases:[];
+  d.movimientos=Array.isArray(d.movimientos)?d.movimientos:[];
+  d.categorias=(Array.isArray(d.categorias)&&d.categorias.length)?d.categorias:[...DEFAULT_CATEGORIAS];
+  d.nextId={...base.nextId,...(d.nextId||{})};
+  d.clases.forEach(c=>{if(!c.tipo)c.tipo='clase';});
+  return d;
+}
+let DB=defaultDB();
+let dbStorage=null;
+let storageReadyPromise=initStorage();
+function openIndexedDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('IndexedDB no disponible'));return;}
+    const req=indexedDB.open(IDB_NAME,IDB_VERSION);
+    req.onupgradeneeded=()=>{const idb=req.result;if(!idb.objectStoreNames.contains(IDB_STORE))idb.createObjectStore(IDB_STORE);};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||new Error('No se pudo abrir IndexedDB'));
+  });
+}
+function idbGetState(){
+  return new Promise((resolve,reject)=>{
+    if(!dbStorage){resolve(null);return;}
+    const tx=dbStorage.transaction(IDB_STORE,'readonly');
+    const store=tx.objectStore(IDB_STORE);
+    const req=store.get(IDB_STATE_KEY);
+    req.onsuccess=()=>resolve(req.result||null);
+    req.onerror=()=>reject(req.error||new Error('No se pudo leer IndexedDB'));
+  });
+}
+function idbPutState(data){
+  return new Promise((resolve,reject)=>{
+    if(!dbStorage){resolve();return;}
+    const tx=dbStorage.transaction(IDB_STORE,'readwrite');
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error('No se pudo guardar IndexedDB'));
+    tx.objectStore(IDB_STORE).put(data,IDB_STATE_KEY);
+  });
+}
+function clearLegacyLocalStorage(){try{localStorage.clear();}catch{}}
+async function initStorage(){
+  try{
+    dbStorage=await openIndexedDB();
+    const stored=await idbGetState();
+    if(stored)DB=normalizeDB(stored);
+    else{
+      let migrated=defaultDB();
+      try{
+        const legacyRaw=localStorage.getItem(DB_KEY);
+        if(legacyRaw)migrated=normalizeDB(JSON.parse(legacyRaw));
+      }catch{}
+      DB=migrated;
+      await idbPutState(cloneData(DB));
+    }
+  }catch(e){
+    DB=normalizeDB(DB);
+    console.warn('IndexedDB no disponible, la app quedará sin persistencia en este navegador.',e);
+  }finally{
+    clearLegacyLocalStorage();
+    DB=normalizeDB(DB);
+  }
+}
 function etiquetaServicio(c){return c&&(c.tipo==='tour')?'Tour':'Clase';}
 function etiquetaMovimientoServicio(m){if(m.tipo!=='venta_clase')return null;const t=m.servicioTipo||(m.claseId?((getClase(m.claseId)||{}).tipo):null)||'clase';return t==='tour'?'Tour':'Clase';}
-function save(){localStorage.setItem(DB_KEY,JSON.stringify(DB))}
+async function ensureStorageReady(){await storageReadyPromise;}
+function save(){
+  DB=normalizeDB(DB);
+  if(!dbStorage)return Promise.resolve();
+  return idbPutState(cloneData(DB)).catch(err=>console.error('Error guardando en IndexedDB:',err));
+}
 function newId(t){const id=DB.nextId[t]++;save();return id}
 let currentRole=null;
-function doLogin(){
+async function doLogin(){
+  await ensureStorageReady();
   const u=document.getElementById('login-user').value.trim().toLowerCase();
   const p=document.getElementById('login-pass').value;
   const cfg=DB.config;
@@ -476,6 +553,6 @@ function renderHistorial(){
   h+='</tbody></table></div>';document.getElementById('historial-table').innerHTML=h;
 }
 function exportJSON(){const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='artesanias-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u);}
-function importJSON(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(!data.config||!data.socios||!data.productos){alert('Archivo invalido.');return;}if(!confirm('Importar? Esto reemplazara los datos actuales.'))return;DB=data;if(!DB.clases)DB.clases=[];if(!DB.nextId.clase)DB.nextId.clase=1;if(!DB.categorias)DB.categorias=['Telar','Tejido','Bordado','Mixto'];(DB.clases||[]).forEach(c=>{if(!c.tipo)c.tipo='clase';});save();loadConfig();renderAll();renderCategorias();alert('Datos importados correctamente.');}catch{alert('Error al leer el archivo.');}};reader.readAsText(file);event.target.value='';}
+function importJSON(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(!data.config||!data.socios||!data.productos){alert('Archivo invalido.');return;}if(!confirm('Importar? Esto reemplazara los datos actuales.'))return;DB=normalizeDB(data);save();loadConfig();renderAll();renderCategorias();alert('Datos importados correctamente.');}catch{alert('Error al leer el archivo.');}};reader.readAsText(file);event.target.value='';}
 if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script></body></html>
