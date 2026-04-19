@@ -1,9 +1,20 @@
-const CACHE = 'artesanias-app-v1';
-const CORE = ['./index.html', './manifest.webmanifest', './assets/logo.png'];
+const CACHE = 'artesanias-app-v2';
+const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        Promise.allSettled(
+          CORE.map((asset) =>
+            cache.add(asset).catch(() => {
+              // Evita fallar instalación si un recurso opcional no existe.
+            })
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -21,7 +32,14 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(e.request).then((cached) => {
       if (cached) return cached;
-      return fetch(e.request).catch(() => caches.match('./index.html'));
+      return fetch(e.request)
+        .then((response) => {
+          if (!response || response.status !== 200 || response.type !== 'basic') return response;
+          const responseClone = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(e.request, responseClone)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match('./index.html').then((fallback) => fallback || caches.match('./')));
     })
   );
 });

@@ -86,15 +86,92 @@ input,select,textarea{width:100%;padding:9px 13px;border:1.5px solid var(--borde
 <div class="modal-backdrop hidden" id="modal-recibo"><div class="modal"><div class="modal-header"><h3>🧾 Comprobante</h3><button class="btn-close" onclick="closeModal('modal-recibo')">✕</button></div><div class="modal-body"><div class="print-area" id="recibo-content"></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-recibo')">Cerrar</button><button class="btn btn-primary" onclick="window.print()">🖨 Imprimir</button></div></div></div>
 
 <script>
-const DB_KEY='xocomel_v2';
-function defaultDB(){return{config:{nombre:'Artesanías',comision:10,alerta:3,adminPass:'admin123',vendPass:'vend123'},socios:[],productos:[],clases:[],movimientos:[],categorias:['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'],nextId:{socio:1,producto:1,clase:1,movimiento:1}}}
-let DB=(()=>{try{const s=localStorage.getItem(DB_KEY);const d=s?JSON.parse(s):defaultDB();if(!d.clases)d.clases=[];if(!d.nextId.clase)d.nextId.clase=1;if(!d.categorias)d.categorias=['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'];(d.clases||[]).forEach(c=>{if(!c.tipo)c.tipo='clase';});return d;}catch{return defaultDB();}})();
+const DB_KEY='xocomel_v2'; // clave legacy en localStorage (solo para migrar)
+const IDB_NAME='artesanias_app_db';
+const IDB_VERSION=1;
+const IDB_STORE='app_state';
+const IDB_STATE_KEY='main';
+const DEFAULT_CATEGORIAS=['Telar','Tejido','Bordado','Tintes naturales','Cerámica','Joyería artesanal','Mixto'];
+function defaultDB(){return{config:{nombre:'Artesanías',comision:10,alerta:3,adminPass:'admin123',vendPass:'vend123'},socios:[],productos:[],clases:[],movimientos:[],categorias:[...DEFAULT_CATEGORIAS],nextId:{socio:1,producto:1,clase:1,movimiento:1}}}
+function cloneData(v){return JSON.parse(JSON.stringify(v));}
+function normalizeDB(data){
+  const base=defaultDB();const d=(data&&typeof data==='object')?data:{};
+  d.config={...base.config,...(d.config||{})};
+  d.socios=Array.isArray(d.socios)?d.socios:[];
+  d.productos=Array.isArray(d.productos)?d.productos:[];
+  d.clases=Array.isArray(d.clases)?d.clases:[];
+  d.movimientos=Array.isArray(d.movimientos)?d.movimientos:[];
+  d.categorias=(Array.isArray(d.categorias)&&d.categorias.length)?d.categorias:[...DEFAULT_CATEGORIAS];
+  d.nextId={...base.nextId,...(d.nextId||{})};
+  d.clases.forEach(c=>{if(!c.tipo)c.tipo='clase';});
+  return d;
+}
+let DB=defaultDB();
+let dbStorage=null;
+let storageReadyPromise=initStorage();
+function openIndexedDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('IndexedDB no disponible'));return;}
+    const req=indexedDB.open(IDB_NAME,IDB_VERSION);
+    req.onupgradeneeded=()=>{const idb=req.result;if(!idb.objectStoreNames.contains(IDB_STORE))idb.createObjectStore(IDB_STORE);};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||new Error('No se pudo abrir IndexedDB'));
+  });
+}
+function idbGetState(){
+  return new Promise((resolve,reject)=>{
+    if(!dbStorage){resolve(null);return;}
+    const tx=dbStorage.transaction(IDB_STORE,'readonly');
+    const store=tx.objectStore(IDB_STORE);
+    const req=store.get(IDB_STATE_KEY);
+    req.onsuccess=()=>resolve(req.result||null);
+    req.onerror=()=>reject(req.error||new Error('No se pudo leer IndexedDB'));
+  });
+}
+function idbPutState(data){
+  return new Promise((resolve,reject)=>{
+    if(!dbStorage){resolve();return;}
+    const tx=dbStorage.transaction(IDB_STORE,'readwrite');
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error('No se pudo guardar IndexedDB'));
+    tx.objectStore(IDB_STORE).put(data,IDB_STATE_KEY);
+  });
+}
+function clearLegacyLocalStorage(){try{localStorage.clear();}catch{}}
+async function initStorage(){
+  try{
+    dbStorage=await openIndexedDB();
+    const stored=await idbGetState();
+    if(stored)DB=normalizeDB(stored);
+    else{
+      let migrated=defaultDB();
+      try{
+        const legacyRaw=localStorage.getItem(DB_KEY);
+        if(legacyRaw)migrated=normalizeDB(JSON.parse(legacyRaw));
+      }catch{}
+      DB=migrated;
+      await idbPutState(cloneData(DB));
+    }
+  }catch(e){
+    DB=normalizeDB(DB);
+    console.warn('IndexedDB no disponible, la app quedará sin persistencia en este navegador.',e);
+  }finally{
+    clearLegacyLocalStorage();
+    DB=normalizeDB(DB);
+  }
+}
 function etiquetaServicio(c){return c&&(c.tipo==='tour')?'Tour':'Clase';}
 function etiquetaMovimientoServicio(m){if(m.tipo!=='venta_clase')return null;const t=m.servicioTipo||(m.claseId?((getClase(m.claseId)||{}).tipo):null)||'clase';return t==='tour'?'Tour':'Clase';}
-function save(){localStorage.setItem(DB_KEY,JSON.stringify(DB))}
+async function ensureStorageReady(){await storageReadyPromise;}
+function save(){
+  DB=normalizeDB(DB);
+  if(!dbStorage)return Promise.resolve();
+  return idbPutState(cloneData(DB)).catch(err=>console.error('Error guardando en IndexedDB:',err));
+}
 function newId(t){const id=DB.nextId[t]++;save();return id}
 let currentRole=null;
-function doLogin(){
+async function doLogin(){
+  await ensureStorageReady();
   const u=document.getElementById('login-user').value.trim().toLowerCase();
   const p=document.getElementById('login-pass').value;
   const cfg=DB.config;
@@ -476,6 +553,6 @@ function renderHistorial(){
   h+='</tbody></table></div>';document.getElementById('historial-table').innerHTML=h;
 }
 function exportJSON(){const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='artesanias-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u);}
-function importJSON(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(!data.config||!data.socios||!data.productos){alert('Archivo invalido.');return;}if(!confirm('Importar? Esto reemplazara los datos actuales.'))return;DB=data;if(!DB.clases)DB.clases=[];if(!DB.nextId.clase)DB.nextId.clase=1;if(!DB.categorias)DB.categorias=['Telar','Tejido','Bordado','Mixto'];(DB.clases||[]).forEach(c=>{if(!c.tipo)c.tipo='clase';});save();loadConfig();renderAll();renderCategorias();alert('Datos importados correctamente.');}catch{alert('Error al leer el archivo.');}};reader.readAsText(file);event.target.value='';}
+function importJSON(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(!data.config||!data.socios||!data.productos){alert('Archivo invalido.');return;}if(!confirm('Importar? Esto reemplazara los datos actuales.'))return;DB=normalizeDB(data);save();loadConfig();renderAll();renderCategorias();alert('Datos importados correctamente.');}catch{alert('Error al leer el archivo.');}};reader.readAsText(file);event.target.value='';}
 if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script></body></html>
