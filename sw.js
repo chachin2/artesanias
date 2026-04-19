@@ -1,5 +1,5 @@
 const CACHE = 'artesanias-app-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './logo.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

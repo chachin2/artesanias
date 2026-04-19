@@ -2,21 +2,21 @@
   "name": "Artesanías — Consignación socias",
   "short_name": "Artesanías",
   "description": "Gestión de inventario, socias, clases y tours.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f5f0e8",
   "theme_color": "#1a1510",
   "icons": [
     {
-      "src": "assets/logo.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/logo.png",
+      "src": "logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
